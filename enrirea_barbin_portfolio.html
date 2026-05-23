@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enrirea BARBIN | Portfolio</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: #fff1f7;
+      color: #3b1830;
+      line-height: 1.6;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 18px 10%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 241, 247, 0.95);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      border-bottom: 1px solid #f9a8d4;
+    }
+
+    nav h2 {
+      color: #db2777;
+      font-size: 1.3rem;
+      letter-spacing: 1px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    nav a {
+      color: #3b1830;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: bold;
+      transition: 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #db2777;
+    }
+
+    header {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 100px 20px 40px;
+      background: linear-gradient(135deg, #fce7f3, #fbcfe8, #f9a8d4);
+    }
+
+    .hero {
+      max-width: 850px;
+    }
+
+    .profile-circle {
+      width: 135px;
+      height: 135px;
+      border-radius: 50%;
+      margin: 0 auto 25px;
+      background: linear-gradient(135deg, #ec4899, #f472b6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 3rem;
+      font-weight: bold;
+      box-shadow: 0 15px 40px rgba(219, 39, 119, 0.25);
+      border: 5px solid white;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.3rem, 6vw, 4.7rem);
+      margin-bottom: 15px;
+      color: #831843;
+    }
+
+    .hero h1 span {
+      color: #db2777;
+    }
+
+    .hero h3 {
+      color: #7a1748;
+      font-size: 1.3rem;
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #4a243b;
+      margin-bottom: 28px;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: bold;
+      transition: 0.3s ease;
+    }
+
+    .btn-primary {
+      background: #db2777;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #be185d;
+      transform: translateY(-3px);
+    }
+
+    .btn-secondary {
+      border: 2px solid #db2777;
+      color: #db2777;
+      background: white;
+    }
+
+    .btn-secondary:hover {
+      background: #db2777;
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    section {
+      padding: 90px 10%;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 40px;
+      color: #db2777;
+    }
+
+    .about-content {
+      max-width: 900px;
+      margin: auto;
+      text-align: center;
+      color: #4a243b;
+      font-size: 1.05rem;
+      background: white;
+      padding: 32px;
+      border-radius: 22px;
+      border: 1px solid #f9a8d4;
+      box-shadow: 0 10px 30px rgba(219, 39, 119, 0.10);
+    }
+
+    .skills-grid,
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #f9a8d4;
+      padding: 25px;
+      border-radius: 20px;
+      transition: 0.3s ease;
+      box-shadow: 0 10px 28px rgba(219, 39, 119, 0.08);
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: #db2777;
+      box-shadow: 0 14px 35px rgba(219, 39, 119, 0.18);
+    }
+
+    .card h3 {
+      color: #831843;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: #4a243b;
+      font-size: 0.95rem;
+    }
+
+    .project-link {
+      display: inline-block;
+      margin-top: 15px;
+      color: #db2777;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .contact-box {
+      max-width: 650px;
+      margin: auto;
+      text-align: center;
+      background: white;
+      padding: 35px;
+      border-radius: 22px;
+      border: 1px solid #f9a8d4;
+      box-shadow: 0 10px 30px rgba(219, 39, 119, 0.10);
+    }
+
+    .contact-box p {
+      color: #4a243b;
+      margin-bottom: 20px;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .contact-links a {
+      color: #db2777;
+      text-decoration: none;
+      border: 2px solid #db2777;
+      padding: 10px 16px;
+      border-radius: 999px;
+      transition: 0.3s ease;
+      font-weight: bold;
+    }
+
+    .contact-links a:hover {
+      background: #db2777;
+      color: white;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: #831843;
+      color: white;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        padding: 15px 6%;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      nav ul {
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      nav a {
+        font-size: 0.82rem;
+      }
+
+      section {
+        padding: 75px 6%;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <h2>Enrirea Portfolio</h2>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header>
+    <div class="hero">
+      <div class="profile-circle">EB</div>
+      <h1>Hello, I'm <span>Enrirea BARBIN</span></h1>
+      <h3>BSIT-2D Student</h3>
+      <p>
+        Welcome to my personal portfolio. I am a BSIT student who is continuously learning, improving my computer skills, and developing myself to become more confident in the field of information technology.
+      </p>
+      <div class="btn-group">
+        <a href="#projects" class="btn btn-primary">View My Work</a>
+        <a href="#contact" class="btn btn-secondary">Contact Me</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="about">
+    <h2 class="section-title">About Me</h2>
+    <div class="about-content">
+      <p>
+        I am Enrirea BARBIN, a BSIT-2D student with an interest in technology, learning, and self-improvement. I value communication, responsibility, and continuous growth. As an IT student, I aim to improve my knowledge in computers, develop useful skills, and become prepared for future academic and professional opportunities.
+      </p>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2 class="section-title">Skills</h2>
+    <div class="skills-grid">
+      <div class="card">
+        <h3>Communication Skills</h3>
+        <p>I can communicate clearly, listen carefully, and express my ideas in a respectful and understandable way.</p>
+      </div>
+      <div class="card">
+        <h3>Computer Skills</h3>
+        <p>I have knowledge in using computers, basic applications, online tools, and technology-related tasks needed in my course.</p>
+      </div>
+      <div class="card">
+        <h3>Teamwork</h3>
+        <p>I can work with classmates and group members by sharing ideas, helping with tasks, and contributing to group goals.</p>
+      </div>
+      <div class="card">
+        <h3>Willingness to Learn</h3>
+        <p>I am open to learning new skills, improving my abilities, and accepting feedback to become better.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2 class="section-title">Projects</h2>
+    <div class="projects-grid">
+      <div class="card">
+        <h3>Personal Portfolio Website</h3>
+        <p>A simple and responsive personal portfolio website created to present my background, skills, and contact information.</p>
+        <a href="#" class="project-link">View Project</a>
+      </div>
+      <div class="card">
+        <h3>School Activity Project</h3>
+        <p>A sample academic project that shows my effort, creativity, and ability to complete tasks as a BSIT student.</p>
+        <a href="#" class="project-link">View Project</a>
+      </div>
+      <div class="card">
+        <h3>Future IT Project</h3>
+        <p>This section can be updated as I continue to learn programming, web development, and other IT-related skills.</p>
+        <a href="#" class="project-link">View Project</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2 class="section-title">Contact Me</h2>
+    <div class="contact-box">
+      <p>
+        You may contact me through my email for academic, project, or learning-related opportunities.
+      </p>
+      <div class="contact-links">
+        <a href="mailto:enrireabarbin@gmail.com">Email Me</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Enrirea BARBIN. All Rights Reserved.</p>
+  </footer>
+</body>
+</html>
